@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Destination B2 - Interactive Exercises</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+        }
+        body {
+            background: #f0f7ff;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            background: linear-gradient(135deg, #1e3c72, #2b4c8a);
+            color: white;
+            padding: 20px;
+            border-radius: 28px;
+            margin: 0 0 20px 0;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        h1 small {
+            font-size: 0.8rem;
+            display: block;
+            opacity: 0.9;
+        }
+        .progress-bar-container {
+            background: white;
+            border-radius: 40px;
+            padding: 8px 16px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .progress-text {
+            font-weight: bold;
+            background: #1e3c72;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 40px;
+        }
+        .reset-btn {
+            background: #ef4444;
+            border: none;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .unit-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 16px;
+            border-radius: 32px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .unit-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .unit-btn.active {
+            background: #2b4c8a;
+            color: white;
+            box-shadow: 0 4px 10px rgba(43,76,138,0.3);
+        }
+        .exercise-card {
+            background: white;
+            border-radius: 32px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+        .exercise-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-left: 6px solid #2b4c8a;
+            padding-left: 16px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        .question {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 24px;
+            margin-bottom: 18px;
+        }
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 12px 0;
+        }
+        .option-label {
+            background: #f1f5f9;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        input[type="text"] {
+            padding: 10px 16px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            width: 100%;
+            max-width: 300px;
+            font-size: 1rem;
+        }
+        button.check-btn {
+            background: #2b4c8a;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 12px;
+            margin-right: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .feedback {
+            margin-top: 12px;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .feedback.correct {
+            background: #dcfce7;
+            color: #15803d;
+        }
+        .feedback.wrong {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        .score-badge {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-left: 15px;
+            font-weight: normal;
+        }
+        hr {
+            margin: 10px 0 20px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #4a5568;
+        }
+        @media (max-width: 640px) {
+            .exercise-card {
+                padding: 16px;
+            }
+            .unit-btn {
+                padding: 6px 14px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📘 Destination B2 <small>Grammar & Vocabulary — Interactive Exercises</small></h1>
+    
+    <div class="progress-bar-container">
+        <span>📊 Your progress</span>
+        <span class="progress-text" id="progressDisplay">0% completed</span>
+        <button class="reset-btn" id="resetProgressBtn">⟳ Reset progress</button>
+    </div>
+
+    <div class="unit-selector" id="unitSelector">
+        <!-- units injected dynamically -->
+    </div>
+
+    <div id="exercisesContainer">
+        <!-- exercises will appear here -->
+    </div>
+    <footer>✅ Click on any answer → instant feedback. Progress saves automatically! (localStorage)</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // DESTINATION B2 - SAMPLE EXERCISES (Units 1, 2, 3)
+    // You can easily add more by following the same JSON structure
+    // --------------------------------------------------------------
+    const exercisesDB = {
+        1: {   // UNIT 1: Present tenses (Grammar)
+            name: "Unit 1: Present Tenses (Simple vs Continuous)",
+            exercises: [
+                { id: "u1_ex1", type: "mc", text: "She _____ to the gym every Monday.", options: ["go", "goes", "is going", "are going"], correct: "goes", hint: "third person singular habitual action" },
+                { id: "u1_ex2", type: "fill", text: "Right now, they ______ (play) football in the park.", correct: "are playing", hint: "present continuous for now" },
+                { id: "u1_ex3", type: "mc", text: "I can't talk now, I _____ dinner.", options: ["cook", "cooks", "am cooking", "cooking"], correct: "am cooking", hint: "action happening now" },
+                { id: "u1_ex4", type: "fill", text: "He usually ______ (walk) to school, but today he takes the bus.", correct: "walks", hint: "habitual action" }
+            ]
+        },
+        2: {   // UNIT 2: Past tenses
+            name: "Unit 2: Past Tenses (Simple, Continuous, Perfect)",
+            exercises: [
+                { id: "u2_ex1", type: "mc", text: "When I arrived, they _____ already _____ dinner.", options: ["have / finished", "had / finished", "did / finish", "were / finishing"], correct: "had / finished", hint: "past perfect for earlier action" },
+                { id: "u2_ex2", type: "fill", text: "Yesterday at 7pm I ______ (watch) a movie.", correct: "was watching", hint: "past continuous for specific time" },
+                { id: "u2_ex3", type: "mc", text: "She _____ Paris three times last year.", options: ["has visited", "visited", "was visiting", "had visited"], correct: "visited", hint: "completed past action with 'last year'" }
+            ]
+        },
+        3: {   // UNIT 3: Future forms
+            name: "Unit 3: Future Forms (will, going to, present continuous)",
+            exercises: [
+                { id: "u3_ex1", type: "mc", text: "Look at those clouds! It _____ rain.", options: ["will", "is going to", "shall", "might"], correct: "is going to", hint: "evidence now → prediction" },
+                { id: "u3_ex2", type: "fill", text: "The train ______ (leave) at 8pm according to the timetable.", correct: "leaves", hint: "timetable/schedule present simple" },
+                { id: "u3_ex3", type: "mc", text: "I promise I _____ call you tomorrow.", options: ["will", "am going to", "shall", "would"], correct: "will", hint: "spontaneous promise" }
+            ]
+        }
+    };
+
+    // ------------------ PROGRESS TRACKING (localStorage) ------------------
+    let completedExercises = new Set();   // stores exercise IDs as strings
+
+    function loadProgress() {
+        const saved = localStorage.getItem("destinationB2_progress");
+        if(saved) {
+            const arr = JSON.parse(saved);
+            completedExercises = new Set(arr);
+        } else {
+            completedExercises = new Set();
+        }
+        updateProgressUI();
+    }
+
+    function saveProgress() {
+        const arr = Array.from(completedExercises);
+        localStorage.setItem("destinationB2_progress", JSON.stringify(arr));
+        updateProgressUI();
+    }
+
+    function markExerciseCompleted(exId) {
+        if(!completedExercises.has(exId)) {
+            completedExercises.add(exId);
+            saveProgress();
+        }
+    }
+
+    function isExerciseCompleted(exId) {
+        return completedExercises.has(exId);
+    }
+
+    function updateProgressUI() {
+        const allExIds = [];
+        for(let unitId in exercisesDB) {
+            exercisesDB[unitId].exercises.forEach(ex => {
+                allExIds.push(ex.id);
+            });
+        }
+        const total = allExIds.length;
+        const done = completedExercises.size;
+        const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+        document.getElementById("progressDisplay").innerText = `${percent}% (${done}/${total})`;
+    }
+
+    function resetProgress() {
+        if(confirm("Delete all exercise progress? Student's answers will reset.")) {
+            completedExercises.clear();
+            saveProgress();
+            renderCurrentUnit();  // re-render to show fresh states
+        }
+    }
+
+    // ------------------ RENDER UNITS & EXERCISES ------------------
+    let currentUnit = 1;   // default
+
+    function renderUnitSelector() {
+        const container = document.getElementById("unitSelector");
+        container.innerHTML = "";
+        for(let uid in exercisesDB) {
+            const btn = document.createElement("button");
+            btn.className = "unit-btn" + (currentUnit == uid ? " active" : "");
+            btn.innerText = `Unit ${uid}: ${exercisesDB[uid].name.substring(0, 25)}`;
+            btn.addEventListener("click", () => {
+                currentUnit = parseInt(uid);
+                renderUnitSelector();
+                renderCurrentUnit();
+            });
+            container.appendChild(btn);
+        }
+    }
+
+    // answer handling feedback
+    function checkAnswer(exId, userAnswer, correctAnswer, feedbackElement, type, inputElement = null) {
+        let isCorrect = false;
+        if(type === "mc") {
+            isCorrect = (userAnswer === correctAnswer);
+        } else if(type === "fill") {
+            let normalizedUser = userAnswer.trim().toLowerCase();
+            let normalizedCorrect = correctAnswer.trim().toLowerCase();
+            isCorrect = (normalizedUser === normalizedCorrect);
+        }
+        
+        if(isCorrect) {
+            feedbackElement.innerHTML = "✅ Correct! Well done.";
+            feedbackElement.className = "feedback correct";
+            markExerciseCompleted(exId);
+            // update progress after marking
+        } else {
+            feedbackElement.innerHTML = `❌ Not quite. Correct answer: "${correctAnswer}". Try next one!`;
+            feedbackElement.className = "feedback wrong";
+            // not marking as completed
+        }
+        // update progress display after any marking
+        updateProgressUI();
+        // also maybe re-render to reflect new completed status on other cards? not needed but okay.
+        // but we want to show 'completed' badge? we will add a small checkmark on completed exercises
+        renderCurrentUnit(); // refresh to show completed badges
+    }
+
+    function renderCurrentUnit() {
+        const container = document.getElementById("exercisesContainer");
+        const unitData = exercisesDB[currentUnit];
+        if(!unitData) {
+            container.innerHTML = "<p>No exercises for this unit yet. Add more JSON!</p>";
+            return;
+        }
+        
+        let html = `<div class="exercise-card"><div class="exercise-title">📖 ${unitData.name}</div>`;
+        unitData.exercises.forEach((ex, idx) => {
+            const completed = isExerciseCompleted(ex.id);
+            const completedBadge = completed ? '<span class="score-badge" style="background:#15803d; color:white;">✔ Completed</span>' : '<span class="score-badge">⚪ Not done</span>';
+            html += `<div class="question" id="q-${ex.id}">
+                        <div class="question-text">${idx+1}. ${ex.text} ${completedBadge}</div>`;
+            
+            if(ex.type === "mc") {
+                html += `<div class="options" id="opts-${ex.id}">`;
+                ex.options.forEach(opt => {
+                    html += `<label class="option-label"><input type="radio" name="radio_${ex.id}" value="${opt}"> ${opt}</label>`;
+                });
+                html += `</div><button class="check-btn" data-id="${ex.id}" data-type="mc" data-correct="${ex.correct}">Check answer</button>
+                        <div class="feedback" id="fb-${ex.id}"></div>`;
+            } 
+            else if(ex.type === "fill") {
+                html += `<input type="text" id="input-${ex.id}" placeholder="Type your answer..." autocomplete="off">
+                        <button class="check-btn" data-id="${ex.id}" data-type="fill" data-correct="${ex.correct}">Check answer</button>
+                        <div class="feedback" id="fb-${ex.id}"></div>`;
+            }
+            html += `</div>`;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+
+        // attach event listeners to all check buttons
+        document.querySelectorAll(".check-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                const exId = btn.getAttribute("data-id");
+                const exType = btn.getAttribute("data-type");
+                const correctAns = btn.getAttribute("data-correct");
+                const feedbackDiv = document.getElementById(`fb-${exId}`);
+                let userAnswer = "";
+                if(exType === "mc") {
+                    const selectedRadio = document.querySelector(`input[name="radio_${exId}"]:checked`);
+                    if(!selectedRadio) {
+                        feedbackDiv.innerHTML = "⚠️ Please select an option.";
+                        feedbackDiv.className = "feedback wrong";
+                        return;
+                    }
+                    userAnswer = selectedRadio.value;
+                } else if(exType === "fill") {
+                    const inputField = document.getElementById(`input-${exId}`);
+                    if(!inputField.value.trim()) {
+                        feedbackDiv.innerHTML = "⚠️ Please type an answer.";
+                        feedbackDiv.className = "feedback wrong";
+                        return;
+                    }
+                    userAnswer = inputField.value;
+                }
+                checkAnswer(exId, userAnswer, correctAns, feedbackDiv, exType);
+            });
+        });
+    }
+
+    // reset event
+    document.getElementById("resetProgressBtn").addEventListener("click", resetProgress);
+    
+    // initial load
+    loadProgress();
+    renderUnitSelector();
+    renderCurrentUnit();
+</script>
+</body>
+</html>
